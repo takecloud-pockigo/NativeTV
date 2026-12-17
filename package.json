@@ -1,0 +1,15 @@
+{
+  "name": "native-tv-lan-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Single-port FAV1 + HTTP LAN server for the PockiGo native TV player",
+  "engines": {
+    "node": ">=18.3"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node server.mjs --check",
+    "test": "node --test tests/server.test.mjs"
+  }
+}

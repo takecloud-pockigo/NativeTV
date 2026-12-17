@@ -1,0 +1,11 @@
+
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.ts
+*.fav1
+*.raw
+node_modules/
+__pycache__/
+.DS_Store

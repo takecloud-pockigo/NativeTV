@@ -1,0 +1,21 @@
+# Channel file: one channel per line.
+# Format: id | title | source
+# Blank lines and lines starting with # are ignored. At most 32 channels.
+# `source` is an http(s):// URL, a file:// URL, or a local path relative to
+# this file. The source must contain one video stream and one audio stream.
+#
+# Generate the neutral synthetic demo with FFmpeg (see README.md):
+#   ffmpeg -y -f lavfi -i testsrc=size=320x180:rate=24 \
+#     -f lavfi -i sine=frequency=440:sample_rate=48000 -t 10 \
+#     -c:v mpeg4 -q:v 5 -pix_fmt yuv420p -c:a aac -b:a 64k -shortest demo.mp4
+
+# remote | Remote example | https://example.com/video.mp4
+# 频道表（AI网络查询到的）
+# 格式：频道ID | 显示名称 | 源地址 [| User-Agent [| 显示模式]]
+# 设备端最多显示前 32 条，调整顺序即可换上台。
+
+# DEMO
+demo | 视频 · Demo | ./demo.mp4
+
+# 直播
+cgtn_doc | 直播 · CGTN 纪录 | https://english-livebkali.cgtn.com/live/doccgtn.m3u8
