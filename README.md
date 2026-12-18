@@ -79,10 +79,8 @@ The first TSV column is the actually bound port (useful with any configured
 
 ### Serving the device on the LAN
 
-Run `node server.mjs` with no `--bind` needed. Find the computer's LAN IPv4
-address (for example `192.168.1.20`); enter that address on the device, not
-`0.0.0.0`. To restrict listening to a single interface, pass its IP with
-`--bind`; use `--bind 127.0.0.1` for local-only access.
+Run `node server.mjs`. Find the computer's LAN IPv4
+address (for example `192.168.1.20`).
 
 On the Pocket TV channel list, tap B to open Server Settings. Select Custom,
 enter the computer's LAN IPv4 address and the same `--port` value, then select
