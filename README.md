@@ -12,7 +12,7 @@ your own local media or HTTP(S) sources to the format the player expects:
 
 - Dependency-free Node.js code (standard library only, no `npm install`).
 - Uses a local `ffmpeg` executable; no Python packages or private runtime.
-- Loopback-only by default; explicitly bind to a LAN IPv4 address for the device.
+- Reachable from the LAN by default; use `--bind 127.0.0.1` for local-only access.
 - No authentication. Intended strictly for a trusted local network.
 - The catalogue advertises the port that was actually bound, so catalogue and
   playback always use the same single port.
@@ -46,7 +46,7 @@ ffmpeg -version
 ## Quick start (reproducible neutral demo)
 
 Generate a short synthetic audio+video file with FFmpeg, create the channel
-file, and start the server on loopback:
+file, and start the server:
 
 ```sh
 ffmpeg -y -f lavfi -i testsrc=size=320x180:rate=24 \
@@ -63,8 +63,8 @@ The example channel file contains:
 demo | Demo | ./demo.mp4
 ```
 
-With the defaults the server listens on `127.0.0.1:8088`. Verify both HTTP
-endpoints from another terminal:
+By default the server listens on all IPv4 interfaces (`0.0.0.0:8088`). Verify
+both HTTP endpoints locally from another terminal:
 
 ```sh
 curl -sS http://127.0.0.1:8088/healthz
@@ -79,22 +79,19 @@ The first TSV column is the actually bound port (useful with any configured
 
 ### Serving the device on the LAN
 
-The default loopback bind is not reachable from the device. Find the
-computer's LAN IPv4 address (for example `192.168.1.20`) and bind explicitly:
-
-```sh
-node server.mjs --bind 192.168.1.20 --port 8088 --channels channels.txt --loop
-```
+Run `node server.mjs` with no `--bind` needed. Find the computer's LAN IPv4
+address (for example `192.168.1.20`); enter that address on the device, not
+`0.0.0.0`. To restrict listening to a single interface, pass its IP with
+`--bind`; use `--bind 127.0.0.1` for local-only access.
 
 On the Pocket TV channel list, tap B to open Server Settings. Select Custom,
 enter the computer's LAN IPv4 address and the same `--port` value, then select
 Save. The player fetches `/channels.tsv` and uses the port advertised by that
 catalogue for FAV1 playback. With this server, both are `8088` by default.
 
-Do not use `0.0.0.0` on an untrusted network or forward this port on a router.
+Run the server only on a trusted LAN and do not forward its port on a router.
 The server rejects peers whose address is not loopback or RFC 1918 private
-(`10/8`, `172.16/12`, `192.168/16`), but it has no authentication or
-encryption. Run it only for trusted LAN devices.
+(`10/8`, `172.16/12`, `192.168/16`), but it has no authentication or encryption.
 
 ## Channel file
 
@@ -124,7 +121,7 @@ channels and captures are ignored by `.gitignore`.
 ```text
 node server.mjs [options]
 
-  --bind <address>       Listen address, default 127.0.0.1 (loopback).
+  --bind <address>       Listen address, default 0.0.0.0 (all IPv4 interfaces).
   --port <port>          Single TCP port for HTTP and FAV1, default 8088.
   --channels <file>      Channel file, default ./channels.txt.
   --channel <id>         Default channel (placed first), default first line.
@@ -185,7 +182,8 @@ server shutdown all terminate FFmpeg and release its sockets.
 - **`EADDRNOTAVAIL`**: `--bind` is not an address on this computer. Use
   `127.0.0.1` for local checks or the actual LAN IPv4 from your network
   settings.
-- **Device cannot fetch `/channels.tsv`**: confirm `--bind` is the LAN IPv4,
+- **Device cannot fetch `/channels.tsv`**: use the computer's LAN IPv4 and
+  server port on the device. Check that the server isn't bound to loopback only,
   both devices are on the same trusted subnet, Wi-Fi client isolation is off,
   and the host firewall allows the single TCP port.
 - **Catalogue loads but playback fails**: the client must use the TSV port

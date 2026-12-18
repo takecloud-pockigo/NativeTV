@@ -14,7 +14,7 @@ import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
 import { parseChannels } from './node/channels.mjs';
-import { startServer } from './node/server.mjs';
+import { DEFAULT_BIND, startServer } from './node/server.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)));
 
@@ -34,7 +34,7 @@ function main() {
   try {
     ({ values } = parseArgs({
       options: {
-        bind: { type: 'string', default: '127.0.0.1' },
+        bind: { type: 'string', default: DEFAULT_BIND },
         port: { type: 'string', default: '8088' },
         channels: { type: 'string', default: resolve(ROOT, 'channels.txt') },
         channel: { type: 'string' },
@@ -52,8 +52,8 @@ function main() {
   if (values.help) {
     console.log(`Usage: node server.mjs [options]
 
-  --bind <address>       Listen address, default 127.0.0.1 (loopback).
-                         Pass your computer's LAN IPv4 to serve the device.
+  --bind <address>       Listen address, default ${DEFAULT_BIND} (all IPv4 interfaces).
+                         Pass 127.0.0.1 for local-only access.
   --port <port>          Single TCP port for HTTP and FAV1, default 8088 (1-65535).
   --channels <file>      Channel file, default ./channels.txt.
   --channel <id>         Default channel (placed first), default the first line.

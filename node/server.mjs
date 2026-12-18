@@ -555,9 +555,11 @@ class Fav1Session {
   }
 }
 
+export const DEFAULT_BIND = '0.0.0.0';
+
 export async function startServer(options = {}) {
   const {
-    bind = '127.0.0.1',
+    bind = DEFAULT_BIND,
     port = 8088,
     channels,
     defaultChannel,

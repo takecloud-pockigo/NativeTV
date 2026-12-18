@@ -277,9 +277,10 @@ function checkConfig(config) {
   return fields;
 }
 
-test('single port serves Node HTTP endpoints with the actually bound port', async () => {
-  const server = await start();
+test('default LAN listener serves Node HTTP endpoints with the actually bound port', async () => {
+  const server = await start({ bind: undefined });
   try {
+    assert.equal(server.bind, '0.0.0.0');
     assert.ok(server.port > 0);
 
     const tsv = await httpGet(server.port, '/channels.tsv');
